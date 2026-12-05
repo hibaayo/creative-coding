@@ -1,10 +1,34 @@
+/*
+Image Credits:
+
+Green Tea:
+Herbal tea icons created by Konkapp - Flaticon
+https://www.flaticon.com/free-icons/herbal-tea
+
+Matcha:
+Matcha icons created by everyday icon - Flaticon
+https://www.flaticon.com/free-icons/matcha
+
+Water:
+Bottle icons created by Magnific - Flaticon
+https://www.flaticon.com/free-icons/bottle
+*/
 Table data;
 
 Sd[] drinks;
 
+PImage gT;
+PImage m;
+PImage w;
+
 //change some things here
 void setup() {
   size(600, 600);
+  gT = loadImage("herbal-tea.png");
+  m = loadImage("drink.png");
+  w = loadImage("water.png");
+  
+  imageMode(CENTER);
 
   data = loadTable("drinks_data.csv", "header");
 
@@ -27,7 +51,7 @@ void draw() {
   textSize(20);
   text("Dear Data: 100 Study Drinks", 50, 35);
  
-  // drawing 100 circles in a 5x5 grid
+  // drawing 100 circles in a 10x10 grid
   for (int i = 0; i < drinks.length ; i++) {
     int col = i % 10;
     int row = i / 10;
@@ -59,14 +83,16 @@ class Sd {
   }
     // Display method
   void display(float x, float y) {
-
-    if (type == 1) fill(220, 130, 70); // Green Tea = Orange
-    else if (type == 2) fill(110, 190, 130); // Match = Green
-    else fill(90, 170, 230);  // Water = Blue
-
-    float circleSize = getCircleSize(duration) * 0.5;
-
-    noStroke();
-    circle(x, y, circleSize);
+    float imageSize = getCircleSize(duration) * 0.5;
+    if (type == 1) {
+    image(gT, x, y, imageSize, imageSize);
+  }
+  else if (type == 2) {
+    image(m, x, y, imageSize, imageSize);
+  }
+  else {
+    image(w, x, y, imageSize, imageSize);
+    
+    }
   }
 }

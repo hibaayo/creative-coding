@@ -73,6 +73,9 @@ void draw() {
 }
    
   }
+  
+  drawLg();
+  
   // checking whether the mouse is hovering over a drink
   for (int i = 0; i < drinks.length; i++) {
 
@@ -169,3 +172,45 @@ void drawBG() {
   }
 }
 
+void drawLg() {
+  //lg bg
+  rectMode(CORNER);
+  noStroke();
+  fill(234, 245, 237);
+  rect(20, 565, 560, 115, 12);
+  
+  //heading
+  fill(36, 76, 104);
+  textAlign(LEFT, BASELINE);
+  textSize(15);
+  text("VISULAIZATION KEY", 35, 585);
+  
+  //GT
+  image(gT, 70, 610, 28, 28);
+  textSize(17);
+  text("Green Tea", 110, 615);
+  
+  //matcha
+  image(m, 255, 610, 28, 28);
+  text("Matcha", 295, 615);
+  
+  //water
+  image(w, 440, 610, 28, 28);
+  text("Water", 480, 615);
+  
+  stroke(54, 124,155, 70);
+  strokeWeight(1);
+  
+    //explaning the image size
+  textSize(15);
+  text("Smaller image = shorter focus time", 30,645);
+  
+  text("Larger image = longer focus time",350, 645);
+
+  //interaction instructions
+  textSize(10);
+  text("Hover over any drink to explore its data.", 300, 673);
+
+  textAlign(LEFT, BASELINE);
+
+}

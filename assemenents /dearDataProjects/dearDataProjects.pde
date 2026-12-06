@@ -20,10 +20,11 @@ Sd[] drinks;
 PImage gT;
 PImage m;
 PImage w;
+int startTime;
 
 //change some things here
 void setup() {
-  size(600, 600);
+  size(600, 700);
   gT = loadImage("herbal-tea.png");
   m = loadImage("drink.png");
   w = loadImage("water.png");
@@ -42,14 +43,16 @@ void setup() {
   }
 
   println(data.getRowCount());
+  startTime = millis();
 }
 //to here
 void draw() {
-  background(50, 80, 121);
+  drawBG();
 
-  fill(255);
-  textSize(20);
+  fill(36, 76, 104);
+  textSize(25);
   text("100 Study Drinks", 50, 35);
+  
  
   // drawing 100 circles in a 10x10 grid
   for (int i = 0; i < drinks.length ; i++) {
@@ -59,12 +62,16 @@ void draw() {
     float x = 35 + col * 58;
     float y = 75 + row * 50;
    
-    drinks[i].display(x, y);
+    float progress
+    = constrain(
+    (millis() - startTime - i * 35) / 250.0, 0, 1
+);
+
+    if (progress > 0) {
+      drinks[i].display(x, y, progress);
+
+}
    
-    // draw number underneath
-    fill(220);
-    textSize(10);
-    text("#" + (i + 1), x - 8, y + 23);
   }
   // checking whether the mouse is hovering over a drink
   for (int i = 0; i < drinks.length; i++) {
@@ -75,7 +82,8 @@ void draw() {
     float x = 35 + col * 58;
     float y = 75 + row * 50;
 
-    if (drinks[i].isHovered(x, y)) {
+    if (millis() - startTime >= i * 35 + 250
+    && drinks[i].isHovered(x, y)) {
       drinks[i].showiNfo(i + 1, x, y);
       break;
     }
@@ -106,8 +114,13 @@ class Sd {
   return dist(mouseX, mouseY, x, y) < 22;
 }
     // Display method
-  void display(float x, float y) {
+  void display(float x, float y, float progress) {
     float imageSize = map(duration, 10, 60, 18, 36);
+    
+    float pop = sin(progress * HALF_PI);
+    imageSize = imageSize * pop; 
+    
+    
     if (type == 1) {
     image(gT, x, y, imageSize, imageSize);
   }
@@ -140,3 +153,19 @@ class Sd {
   }
   
 }
+
+void drawBG() {
+  background(188, 220, 210);
+  stroke(54, 124, 155, 50);
+  strokeWeight(2);
+  
+  //vertical line
+  for (int x = 0; x < width; x+= 26){
+    line(x, 0, x, height);
+  }
+  //horrizontal line
+  for (int y = 0; y < height; y += 26){
+    line(0, y, width, y);
+  }
+}
+

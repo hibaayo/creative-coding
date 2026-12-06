@@ -76,7 +76,7 @@ void draw() {
     float y = 75 + row * 50;
 
     if (drinks[i].isHovered(x, y)) {
-      drinks[i].showiNfo(i + 1);
+      drinks[i].showiNfo(i + 1, x, y);
       break;
     }
   }
@@ -119,22 +119,24 @@ class Sd {
     
     }
   }
-  void showiNfo(int number){
-    float boxX = constrain(mouseX + 15, 0, width - 180);
-    float boxY = constrain(mouseY + 15, 0, height - 75);
+  void showiNfo(int number, float x, float y){
+    float boxX = constrain(x + 15, 0, width - 180);
+    float boxY = constrain(y + 15, 0, height - 75);
     
     // box
+    rectMode(CORNER);
     fill(255);
     noStroke();
-    rect(boxY, boxX, 180, 75, 8);
+    rect(boxX, boxY, 180, 75, 8);
     
     fill(30);
     textAlign(LEFT);
     textSize(12);
     
-    text("Observation #" + number, boxX + 10, boxY + 18);
-    text("Drink: " + getName(), boxX + 10, boxY + 38);
-    text("Mins foucused: " + duration + " mins", boxX + 10, boxY + 58);
+    text("OBSERVATION #" + number, boxX + 10, boxY + 18);
+    text("DRINK: " + getName(), boxX + 10, boxY + 38);
+    text("MINS FOCUSED: " + duration + " mins", boxX + 10, boxY + 58);
+    textAlign(LEFT, BASELINE);
   }
   
 }

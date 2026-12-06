@@ -45,11 +45,11 @@ void setup() {
 }
 //to here
 void draw() {
-  background(30);
- 
+  background(50, 80, 121);
+
   fill(255);
   textSize(20);
-  text("Dear Data: 100 Study Drinks", 50, 35);
+  text("100 Study Drinks", 50, 35);
  
   // drawing 100 circles in a 10x10 grid
   for (int i = 0; i < drinks.length ; i++) {
@@ -62,17 +62,26 @@ void draw() {
     drinks[i].display(x, y);
    
     // draw number underneath
-    fill(200);
+    fill(220);
     textSize(10);
     text("#" + (i + 1), x - 8, y + 23);
   }
-}
+  // checking whether the mouse is hovering over a drink
+  for (int i = 0; i < drinks.length; i++) {
 
-//  method that returns a value
-float getCircleSize(int minutes) {
-  return minutes * 1.1;
-}
+    int col = i % 10;
+    int row = i / 10;
 
+    float x = 35 + col * 58;
+    float y = 75 + row * 50;
+
+    if (drinks[i].isHovered(x, y)) {
+      drinks[i].showiNfo(i + 1);
+      break;
+    }
+  }
+
+}
 class Sd {
   int duration;
   int type;
@@ -81,9 +90,24 @@ class Sd {
     duration = z;
     type = t;
   }
+  
+  String getName() {
+    if (type == 1){
+      return "Green Tea";
+    }
+     else if (type == 2){
+       return "Matcha";}
+     else {
+       return "water";
+     }
+  }
+  
+  boolean isHovered(float x, float y) {
+  return dist(mouseX, mouseY, x, y) < 22;
+}
     // Display method
   void display(float x, float y) {
-    float imageSize = getCircleSize(duration) * 0.5;
+    float imageSize = map(duration, 10, 60, 18, 36);
     if (type == 1) {
     image(gT, x, y, imageSize, imageSize);
   }
@@ -95,4 +119,22 @@ class Sd {
     
     }
   }
+  void showiNfo(int number){
+    float boxX = constrain(mouseX + 15, 0, width - 180);
+    float boxY = constrain(mouseY + 15, 0, height - 75);
+    
+    // box
+    fill(255);
+    noStroke();
+    rect(boxY, boxX, 180, 75, 8);
+    
+    fill(30);
+    textAlign(LEFT);
+    textSize(12);
+    
+    text("Observation #" + number, boxX + 10, boxY + 18);
+    text("Drink: " + getName(), boxX + 10, boxY + 38);
+    text("Mins foucused: " + duration + " mins", boxX + 10, boxY + 58);
+  }
+  
 }

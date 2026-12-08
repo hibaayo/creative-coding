@@ -49,12 +49,16 @@ void setup() {
 void draw() {
   drawBG();
 
-  fill(36, 76, 104);
+  fill(228, 219, 241);
   textSize(25);
-  text("100 Study Drinks", 50, 35);
+  text("Sips & Studies", 200, 35);
+  
+  fill(228, 219, 241);
+  textSize(10);
+  text("- A visual diary of my focus habits",450, 45 );
   
  
-  // drawing 100 circles in a 10x10 grid
+ 
   for (int i = 0; i < drinks.length ; i++) {
     int col = i % 10;
     int row = i / 10;
@@ -158,7 +162,7 @@ class Sd {
 }
 
 void drawBG() {
-  background(188, 220, 210);
+  background(41, 36, 56);
   stroke(54, 124, 155, 50);
   strokeWeight(2);
   
@@ -176,14 +180,14 @@ void drawLg() {
   //lg bg
   rectMode(CORNER);
   noStroke();
-  fill(234, 245, 237);
+  fill(230, 207, 252, 200);
   rect(20, 565, 560, 115, 12);
   
   //heading
   fill(36, 76, 104);
-  textAlign(LEFT, BASELINE);
+  textAlign(LEFT, BASELINE); 
   textSize(15);
-  text("VISULAIZATION KEY", 35, 585);
+  text("VISULAIZATION KEY", 35, 585); 
   
   //GT
   image(gT, 70, 610, 28, 28);
@@ -191,7 +195,7 @@ void drawLg() {
   text("Green Tea", 110, 615);
   
   //matcha
-  image(m, 255, 610, 28, 28);
+  image(m, 265, 610, 28, 28);
   text("Matcha", 295, 615);
   
   //water
@@ -209,8 +213,7 @@ void drawLg() {
 
   //interaction instructions
   textSize(10);
-  text("Hover over any drink to explore its data.", 300, 673);
+  text("Hover over any drink to explore its data.", 200, 673);
 
-  textAlign(LEFT, BASELINE);
 
 }

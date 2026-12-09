@@ -1,6 +1,5 @@
 /*
 Image Credits:
-
 Green Tea:
 Herbal tea icons created by Konkapp - Flaticon
 https://www.flaticon.com/free-icons/herbal-tea
@@ -95,7 +94,7 @@ void draw() {
 );
 
     if (battlemode == true){
-      if(millis()- startbattle > 3500 && millis() -startbattle < 6000){
+      if(millis()- startbattle > 2000 && millis() -startbattle < 4000){
         drinks[i].shake();
       }
       else{
@@ -178,8 +177,8 @@ class Sd {
     }
   }
   void shake() {
-    float shakeX = random(-4,4);
-    float shakeY = random(-4,4);
+    float shakeX = random(-2,2);
+    float shakeY = random(-2,2);
     display(x+ shakeX,y +shakeY, 1);
   }
   
@@ -467,8 +466,7 @@ void finalscores(){
     else {
       fill(120, 183, 232);//water
     }
-
-    //score bar
+    //making the score bar
     rect(x, 465, barwidth * progress, 12, 5);
 
     fill(228, 219, 241);
@@ -519,13 +517,13 @@ void finalwinner() {
     noStroke();
     fill(255, 215, 0);
     beginShape();//crown
-    vertex(280, 525);
-    vertex(275, 505);
-    vertex(290, 515);
-    vertex(300, 498);
-    vertex(310, 515);
-    vertex(325, 505);
-    vertex(320, 525);
+    vertex(280, 515);
+    vertex(275, 495);
+    vertex(290,505);
+    vertex(300, 488);
+    vertex(310, 505);
+    vertex(325, 495);
+    vertex(320, 515);
     endShape(CLOSE);
 
     fill(228, 219, 241);
